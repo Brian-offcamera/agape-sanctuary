@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Agape Sanctuary</title>
+  <meta name="description" content="Call Agape Sanctuary or write a message about services, home cells, books or prayer.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Patterned block logo" width="40" height="40">
+        Agape Sanctuary
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <div class="site-nav" id="site-nav">
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-button" type="button" hidden>Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro container">
+      <h1>Talk to the church</h1>
+      <p class="lead">Call the resident pastor, Rev. Mawuena Hayibor, on <a href="tel:+233244290212">024 429 0212</a>, or write a message below.</p>
+    </section>
+
+    <section class="section container split split-top">
+      <div>
+        <h2>Write a message</h2>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <p class="error" id="name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Your phone number</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-hint phone-error">
+            <p class="hint" id="phone-hint">So that the church can call you back.</p>
+            <p class="error" id="phone-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="topic">What is it about?</label>
+            <select id="topic" name="topic" required aria-describedby="topic-error">
+              <option value="">Choose one</option>
+              <option>Sunday services</option>
+              <option>Home cells</option>
+              <option>Books</option>
+              <option>Prayer request</option>
+              <option>Something else</option>
+            </select>
+            <p class="error" id="topic-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+            <p class="error" id="message-error" hidden></p>
+          </div>
+
+          <button class="button" type="submit">Prepare message</button>
+          <p class="hint">You send it yourself by text message. This website does not store what you write.</p>
+        </form>
+
+        <div class="ready" id="message-ready" tabindex="-1" role="group" aria-labelledby="ready-title" hidden>
+          <h2 id="ready-title">Your message is ready</h2>
+          <blockquote id="ready-text"></blockquote>
+          <div class="button-row">
+            <a class="button" id="sms-link" href="sms:+233244290212">Send as a text message</a>
+            <button class="button button-plain" id="copy-button" type="button">Copy message</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Visit on Sunday</h2>
+        <p>Agape Sanctuary is at Abeka Junction, Accra.</p>
+        <p>First service: 7:00 to 8:00 am<br>Second service: 8:00 to 11:00 am</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Abeka+Junction+Accra">Find Abeka Junction on a map</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Victory Bible Church International, Agape Sanctuary, Abeka Junction, Accra. Call <a href="tel:+233244290212">024 429 0212</a>.</p>
+      <p>This site is a student web development project. The official VBCI website is <a href="https://vbcint.com/">vbcint.com</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
