@@ -1,0 +1,558 @@
+/* ==========================================================
+   Agape Sanctuary website: the one stylesheet for every page
+   1. Fonts and colours   2. Base   3. Header and menu
+   4. Home page           5. About  6. Books
+   7. Contact form        8. Footer 9. Larger screens
+   ========================================================== */
+
+/* ---------- 1. Fonts and colours ---------- */
+@font-face {
+  font-family: "Archivo Black";
+  src: url("../fonts/archivo-black.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3.woff") format("woff");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --page: #f3f7f5;
+  --panel: #ffffff;
+  --ink: #10302e;
+  --soft-ink: #41605d;
+  --line: #bdd0cb;
+  --teal: #0e6b66;
+  --sun: #f7c948;
+  --sky: #bfe3ea;
+  --link: #0e6b66;
+  --error: #a3213f;
+}
+
+/* The script puts data-theme="dark" on <html> */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0c2423;
+  --panel: #143533;
+  --ink: #eaf4f1;
+  --soft-ink: #b2cbc6;
+  --line: #355b57;
+  --link: #8fd8d0;
+  --error: #ffa3b5;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.75rem;
+  font-family: "Archivo Black", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 7vw, 4.4rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--link);
+}
+
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 3rem;
+}
+
+.page-intro {
+  padding-block: 2.5rem 1rem;
+}
+
+.lead {
+  font-size: 1.3rem;
+  color: var(--soft-ink);
+}
+
+.page-intro + .section {
+  padding-top: 1.5rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--teal);
+  background: var(--teal);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #0a4d49;
+}
+
+.button-plain {
+  border-color: var(--link);
+  background: transparent;
+  color: var(--link);
+}
+
+.button-plain:hover {
+  background: var(--panel);
+}
+
+.button-row {
+  display: flex;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Read by screen readers, not shown on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: var(--panel);
+}
+
+/* ---------- 3. Header and menu ---------- */
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  font-family: "Archivo Black", Arial, sans-serif;
+  text-decoration: none;
+}
+
+.menu-button,
+.theme-button {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-nav {
+  width: 100%;
+}
+
+/* The menu only closes when JavaScript is running, so the links
+   can still be reached without it. */
+.has-js .site-nav:not(.is-open) {
+  display: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.site-nav a[aria-current="page"] {
+  box-shadow: inset 0 -4px 0 var(--sun);
+}
+
+/* ---------- 4. Home page ---------- */
+.hero {
+  padding-block: 2.5rem 2rem;
+}
+
+.next-meeting {
+  margin: 1.5rem 0 0;
+  font-weight: 700;
+}
+
+/* The wall is a timetable drawn to scale. First service lasts one
+   hour and second service lasts three, so they take 1 and 3 parts. */
+.service {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 1.25rem;
+}
+
+.blocks {
+  background-image: url("../images/block.svg");
+  background-size: 33.3333% auto;
+}
+
+.service-first .blocks {
+  aspect-ratio: 3 / 2;
+  background-color: var(--sun);
+}
+
+.service-second .blocks {
+  aspect-ratio: 3 / 6;
+  background-color: var(--sky);
+}
+
+.service-text {
+  padding-block: 0.5rem;
+}
+
+.service-text h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.3rem;
+}
+
+.service-text p {
+  margin: 0;
+}
+
+.service.is-on .service-text {
+  border-top: 6px solid var(--sun);
+}
+
+.split {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.band {
+  background: var(--panel);
+  border-block: 1px solid var(--line);
+}
+
+/* ---------- 5. About ---------- */
+.names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.names li {
+  padding: 0.7rem 0 0.7rem 1.25rem;
+  border-left: 6px solid var(--teal);
+  font-size: 1.15rem;
+}
+
+.names li:last-child {
+  border-color: var(--sun);
+  font-weight: 700;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: 0.75rem;
+  color: var(--soft-ink);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.8rem 1rem 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* ---------- 6. Books ---------- */
+.search {
+  max-width: 28rem;
+}
+
+/* Each book is a spine in a stack of books lying flat */
+.book-stack {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-bottom: 10px solid var(--ink);
+  list-style: none;
+}
+
+.book {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border-left: 14px solid rgb(0 0 0 / 0.22);
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.book h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.book a {
+  color: inherit;
+}
+
+.book :focus-visible {
+  outline-color: currentcolor;
+}
+
+.book:nth-child(3n + 2) {
+  background: var(--sun);
+  color: #10302e;
+}
+
+.book:nth-child(3n) {
+  background: var(--sky);
+  color: #10302e;
+}
+
+/* ---------- 7. Contact form ---------- */
+.field {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--soft-ink);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.hint {
+  margin: 0.3rem 0 0;
+  color: var(--soft-ink);
+  font-size: 1rem;
+}
+
+.error {
+  margin: 0.3rem 0 0;
+  color: var(--error);
+  font-weight: 700;
+}
+
+.ready {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-left: 8px solid var(--sun);
+  background: var(--panel);
+}
+
+.ready blockquote {
+  margin: 0 0 1rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 8. Footer ---------- */
+.site-footer {
+  margin-top: 2rem;
+  padding-block: 2rem;
+  background: #10302e;
+  color: #eaf4f1;
+}
+
+.site-footer a {
+  color: var(--sun);
+}
+
+.site-footer p:last-child {
+  margin: 0;
+}
+
+/* ---------- 9. Larger screens ---------- */
+@media (min-width: 48rem) {
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .page-intro {
+    padding-block: 4rem 1rem;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  .site-nav,
+  .has-js .site-nav:not(.is-open) {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: auto;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+    gap: 1.5rem;
+    margin: 0;
+  }
+
+  .site-nav a {
+    border: 0;
+  }
+
+  .wall {
+    display: flex;
+  }
+
+  .service {
+    display: block;
+    flex: 1 1 0;
+  }
+
+  .service-second {
+    flex-grow: 3;
+  }
+
+  .blocks {
+    background-size: 25% auto;
+  }
+
+  .service-first .blocks {
+    aspect-ratio: 4 / 4;
+  }
+
+  .service-second .blocks {
+    aspect-ratio: 12 / 4;
+    background-size: 8.33333% auto;
+  }
+
+  .split {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .split-top {
+    align-items: start;
+  }
+
+  /* Uneven widths, the way a real stack of books looks */
+  .book:nth-child(4n + 1) { margin-right: 12%; }
+  .book:nth-child(4n + 2) { margin-right: 4%; margin-left: 3%; }
+  .book:nth-child(4n + 3) { margin-right: 18%; margin-left: 1%; }
+  .book:nth-child(4n)     { margin-right: 8%; margin-left: 5%; }
+}
